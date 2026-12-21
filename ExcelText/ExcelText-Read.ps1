@@ -21,7 +21,7 @@
 
     Examples:
         powershell -NoProfile -ExecutionPolicy Bypass -File ExcelText-Read.ps1 `
-            -Path "C:\data\prices.xlsx" -Sheet "Sheet1" -Range "D133:D143" -Out "%TEMP%\out.txt"
+            -Path "C:\data\prices.xlsx" -Sheet "Sheet1" -Range "A3:A13" -Out "%TEMP%\out.txt"
         powershell -NoProfile -ExecutionPolicy Bypass -File ExcelText-Read.ps1 `
             -Path "C:\data\prices.xlsx" -ListSheets -Out "%TEMP%\sheets.txt"
 #>
@@ -202,8 +202,8 @@ function Parse-RangeText {
         $r1 = 1; $r2 = 0                       # 0 = "down to the last used row"
     }
     else {
-        throw ("Cell range '" + $Text + "' is not valid. Use for example D133:D143, " +
-               "D133-D143, D133, A1:B10 or D:D")
+        throw ("Cell range '" + $Text + "' is not valid. Use for example A3:A13, " +
+               "A3-A13, A3, A1:B10 or D:D")
     }
 
     if ($r1 -lt 1) { throw ("Cell range '" + $Text + "' is not valid: row numbers start at 1.") }

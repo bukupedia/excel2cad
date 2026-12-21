@@ -9,7 +9,7 @@ There is nothing to compile and nothing to install. Two files do all the work:
 | --- | --- |
 | `ExcelText.lsp` | The AutoCAD command. Load this one. |
 | `ExcelText-Read.ps1` | A helper that reads the spreadsheet. `ExcelText.lsp` starts it automatically. |
-| `ExcelText-Demo.xlsx` | Optional demo workbook. Values sit in `D133:D143`. |
+| `ExcelText-Demo.xlsx` | Optional demo workbook. Values sit in `A3:A13`. |
 
 Keep both files in the same folder. The folder can be anywhere.
 
@@ -32,7 +32,7 @@ value shown in `< >`.
 | --- | --- |
 | Select the Excel or CSV file | Pick your `.xlsx`, `.xlsm` or `.csv` file. |
 | Worksheet name or number | Type the number from the list, or the sheet name. Skipped for CSV files. |
-| Cell range | Type `D133:D143`, `D133-D143`, `D133`, `A1:B10` or `D:D`. Spaces are ignored. |
+| Cell range | Type `A3:A13`, `A3-A13`, `A3`, `A1:B10` or `D:D`. Spaces are ignored. |
 | Text height | Drawing units, for example `1.5`. |
 | Decimal places | `2` turns `1` into `1.00`. Use `0` for whole numbers. |
 | Replace decimal point with comma | Yes turns `1.00` into `1,00`. Only numbers are touched; text cells stay as they are. |
@@ -76,8 +76,7 @@ those two points, and every text sits `Offset distance` further along the row.
 1. Load `ExcelText.lsp`.
 2. Run `EXCELTEXT`.
 3. Choose `ExcelText-Demo.xlsx`.
-4. Press Enter for every prompt, but type `D133:D143` for the range if it is not
-   already shown.
+4. Press Enter for every prompt. The range already defaults to `A3:A13`.
 5. Click a start point, then an end point.
 
 You get 11 texts: `DN100`, `1,00`, `2,50`, `12,35`, `Steel pipe`, `100,00`,
@@ -95,6 +94,10 @@ can normally be read, but a file being written at that moment cannot.
 
 **Nothing happens after EXCELTEXT** - check the command line for a message
 starting with `ExcelText:`. Every error is reported there.
+
+**The prompts still show old values** - every answer is remembered in
+`%APPDATA%\ExcelText\ExcelText.cfg`. Type the new value once and it is stored,
+or delete that file to start from the built in defaults.
 
 **Text is placed but the numbers look wrong** - check the decimal places and the
 comma setting. Only numeric cells are formatted; text cells are copied exactly.

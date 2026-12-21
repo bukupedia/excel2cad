@@ -8,7 +8,7 @@ Studio, no build step, no `.NETLOAD`.
 ExcelText/
 ├── ExcelText.lsp          AutoLISP command (load this with APPLOAD)
 ├── ExcelText-Read.ps1     helper that reads the spreadsheet (started automatically)
-├── ExcelText-Demo.xlsx    demo workbook with values in D133:D143
+├── ExcelText-Demo.xlsx    demo workbook with values in A3:A13
 └── QUICKSTART.md          step by step guide
 ```
 
@@ -16,7 +16,7 @@ ExcelText/
 
 1. `APPLOAD` -> load `ExcelText/ExcelText.lsp`.
 2. Type `EXCELTEXT`.
-3. Pick the file, sheet and range (for example `D133:D143` or `D133-D143`).
+3. Pick the file, sheet and range (for example `A3:A13` or `A3-A13`).
 4. Set text height, decimals, comma decimals, justification and layer.
 5. Choose a placement mode, pick the points, done.
 
@@ -28,7 +28,7 @@ Full instructions, prompt reference and troubleshooting:
 - Reads `.xlsx`, `.xlsm`, `.csv` and `.txt` without Excel or Office installed,
   straight from the Open XML package, so a workbook that is open in Excel can
   still be read.
-- Ranges: `D133:D143`, `D133-D143`, `D133`, `A1:B10`, `D:D`; spaces and `$` are
+- Ranges: `A3:A13`, `A3-A13`, `A3`, `A1:B10`, `D:D`; spaces and `$` are
   ignored.
 - Number formatting: decimal places and `.` -> `,` replacement, applied to
   numeric cells only.

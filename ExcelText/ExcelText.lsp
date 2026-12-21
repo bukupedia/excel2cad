@@ -14,7 +14,7 @@
 ;;; No build step, no .NET assembly, no Office/COM dependency.
 ;;; Load with APPLOAD (or drag this file into the drawing window).
 ;;;
-;;; Version 1.0.1
+;;; Version 1.0.2
 ;;; ===========================================================================
 
 (vl-load-com)
@@ -130,7 +130,7 @@
   (list (cons "helper"   "")
         (cons "file"     "")
         (cons "sheet"    "")
-        (cons "range"    "D133:D143")
+        (cons "range"    "A3:A13")
         (cons "height"   "1.5")
         (cons "decimals" "2")
         (cons "comma"    "1")
@@ -354,7 +354,7 @@
            (T answer)))))))
 
 (defun et:prompt-range (default / res)
-  (setq res (getstring T (strcat "\nCell range, e.g. D133:D143 or D133-D143 <" default ">: ")))
+  (setq res (getstring T (strcat "\nCell range, e.g. A3:A13 or A3-A13 <" default ">: ")))
   (if (= res "") default res))
 
 (defun et:prompt-real (label default / res)
@@ -642,7 +642,7 @@
   (princ "\n  EXCELTEXT      run the import")
   (princ "\n  EXCELTEXTHELP  this text")
   (princ "\nLoad ExcelText.lsp with APPLOAD; keep ExcelText-Read.ps1 in the same folder.")
-  (princ "\nRanges: D133:D143, D133-D143, D133, A1:B10, D:D")
+  (princ "\nRanges: A3:A13, A3-A13, A3, A1:B10, D:D")
   (princ))
 
 (princ "\nExcelText loaded. Type EXCELTEXT to import text, EXCELTEXTHELP for help.")
