@@ -14,7 +14,7 @@
 ;;; No build step, no .NET assembly, no Office/COM dependency.
 ;;; Load with APPLOAD (or drag this file into the drawing window).
 ;;;
-;;; Version 1.0
+;;; Version 1.0.1
 ;;; ===========================================================================
 
 (vl-load-com)
@@ -381,8 +381,11 @@
         ((= answer "Yes") T)
         (T nil)))
 
+;;; initget takes space separated keywords, while the prompt shows them with
+;;; slashes (AutoCAD style). "Even/Fixed" as a single initget string would
+;;; register one keyword named "Even/Fixed", so F and E would be rejected.
 (defun et:prompt-keyword (label keywords default / answer)
-  (initget keywords)
+  (initget (vl-string-translate "/" " " keywords))
   (setq answer (getkword (strcat "\n" label " [" keywords "] <" default ">: ")))
   (if (null answer) default answer))
 

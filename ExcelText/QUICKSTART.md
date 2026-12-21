@@ -46,6 +46,10 @@ value shown in `< >`.
 | Pick the START point | Click in the drawing. |
 | Pick the END point / DIRECTION point | Click again. A rubber band follows the cursor. |
 
+Option prompts accept the first letter: `E` or `F` for placement, `A`, `M` or
+`P` for rotation, `L`, `C` or `M` for justification, `Y` or `N` for yes/no. The
+full word works too. Press Enter to keep the value in `< >`.
+
 Every text object lands in the current space on the chosen layer, all in one
 undo step. On the Model tab that is model space. Type `U` once to remove the
 whole import.
